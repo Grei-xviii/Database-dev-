@@ -1,6 +1,9 @@
 *.db
 *.sqlite
 *.sqlite3
-*.sql
+*.csv
 __pycache__/
 *.pyc
+venv/
+env/
+EOF
