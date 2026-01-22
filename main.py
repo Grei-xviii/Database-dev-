@@ -1,124 +1,3 @@
-# from flask import Flask, request, jsonify
-# import pandas as pd
-
-# app = Flask(__name__)
-
-# # @app.route("/get-user/")
-# # def home():
-# #     return "Home"
-
-# # Loading file into memory
-# CSV_FILE = 'telegram_data.csv'
-
-# # Loading the data once when the app starts
-# try:
-#     df = pd.read_csv(CSV_FILE)
-#     print(f"CSV loaded successfully! Rows: {len(df)}, Columns: {len(df.columns)}")
-#     print(f"Column names: {list(df.columns)}")
-# except Exception as e:
-#     print(f"Error loading CSV: {e}")
-#     df = pd.DataFrame()
-
-#     # Routing to get all the colunmn names
-#     @app.route('/columns', methods=['GET'])
-#     def get_columns():
-#         """Returns all column names in the CSV"""
-#         return jsonify({
-#             'columns': list(df.columns),
-#             'total_rows': len(df)
-#         })
-    
-# # Routing to get all data (with pagination)
-# @app.route('/data', methods=['GET'])
-# def get_all_data():
-#     """Returns all data with optional pagination"""
-#     # Get pagination parameters
-#     page = request.args.get('page', 1, type=int)
-#     per_page = request.args.get(';per_page', 100, type=int)
-
-#     start = (page - 1) * per_page
-#     end = start + per_page
-
-#     data = df.iloc[start:end].to_dict(orient='records')
-
-#     return jsonify({
-#         'page': page,
-#         'per-page': per_page,
-#         'total_rows': len(df),
-#         'total_pages': (len(df) + per_page - 1) // per_page,
-#         'data': data
-#     })
-
-# # Routing to get stats about a column
-# @app.route('/data/<int:index>', methods=['GET'])
-# def get_row(index):
-#     if index < 0 or index >= len(df):
-#         return jsonify({'error': 'Index out of range'}), 404
-    
-#     row = df.iloc[index].to_dict()
-#     return jsonify(row)
-
-# # Routing to search Data
-# @app.route('/search', methods=['GET'])
-# def search_data():
-#     """Search for data in a specific column"""
-#     column = request.args.get('column')
-#     value = request.args.get('value')
-    
-#     if not column or column not in df.columns:
-#         return jsonify({'error': 'Invalid column name'}), 400
-    
-#     # search for matching rows
-#     results = df[df[column].astype(str).str.contains(value, case=False, na=False)]
-
-#     return jsonify({
-#         'matches': len(results),
-#         'data': results.to_dict(orient='records')
-#     })
-
-# # Route to filter data
-# @app.route('/filter', methods=['POST'])
-# def filter_data():
-#     """Filter data based on multiple conditions"""
-#     filters = request.get_json()
-
-#     filtered_df = df.copy()
-
-#     for column, value in filters.items():
-#         if column in df.columns:
-#             filtered_df = filtered_df[filtered_df[column] == value]
-    
-#     return jsonify({
-#         'matches': len(filtered_df),
-#         'data': filtered_df.to_dict(orient='records')
-#     })
-
-# # Route to get statistivs about a column
-# @app.route('/stat/<column>', methods= ['GET'])
-# def get_stats(column):
-#     """Get statistics for a specific column"""
-#     if column not in df.columns:
-#         return jsonify({'error': 'Column not found'}), 404
-    
-#     stats = {
-#         'column': column,
-#         'unique_values': int(df[column].nunique()),
-#         'null_count': int(df[column].isnull().sum())
-#     }
-
-#     # Add numeric statistics if applicable
-#     if pd.api.types.is_numeric_dtype(df[column]):
-#         stats['min'] = float(df[column].min())
-#         stats['max'] = float(df[column].max())
-#         stats['mean'] = float(df[column].median())
-
-#     return jsonify(stats)
-
-
-
-# if __name__ == '__main__':
-#     app.run(debug=True, host='127.0.0.1', port=5000)
-
 import os
 import sqlite3
 from flask import Flask, request, jsonify
@@ -384,3 +263,125 @@ def get_stats(column):
 
 if __name__ == '__main__':
     app.run(debug=True, host='127.0.0.1', port=5000)
+
+
+# from flask import Flask, request, jsonify
+# import pandas as pd
+
+# app = Flask(__name__)
+
+# # @app.route("/get-user/")
+# # def home():
+# #     return "Home"
+
+# # Loading file into memory
+# CSV_FILE = 'telegram_data.csv'
+
+# # Loading the data once when the app starts
+# try:
+#     df = pd.read_csv(CSV_FILE)
+#     print(f"CSV loaded successfully! Rows: {len(df)}, Columns: {len(df.columns)}")
+#     print(f"Column names: {list(df.columns)}")
+# except Exception as e:
+#     print(f"Error loading CSV: {e}")
+#     df = pd.DataFrame()
+
+#     # Routing to get all the colunmn names
+#     @app.route('/columns', methods=['GET'])
+#     def get_columns():
+#         """Returns all column names in the CSV"""
+#         return jsonify({
+#             'columns': list(df.columns),
+#             'total_rows': len(df)
+#         })
+    
+# # Routing to get all data (with pagination)
+# @app.route('/data', methods=['GET'])
+# def get_all_data():
+#     """Returns all data with optional pagination"""
+#     # Get pagination parameters
+#     page = request.args.get('page', 1, type=int)
+#     per_page = request.args.get(';per_page', 100, type=int)
+
+#     start = (page - 1) * per_page
+#     end = start + per_page
+
+#     data = df.iloc[start:end].to_dict(orient='records')
+
+#     return jsonify({
+#         'page': page,
+#         'per-page': per_page,
+#         'total_rows': len(df),
+#         'total_pages': (len(df) + per_page - 1) // per_page,
+#         'data': data
+#     })
+
+# # Routing to get stats about a column
+# @app.route('/data/<int:index>', methods=['GET'])
+# def get_row(index):
+#     if index < 0 or index >= len(df):
+#         return jsonify({'error': 'Index out of range'}), 404
+    
+#     row = df.iloc[index].to_dict()
+#     return jsonify(row)
+
+# # Routing to search Data
+# @app.route('/search', methods=['GET'])
+# def search_data():
+#     """Search for data in a specific column"""
+#     column = request.args.get('column')
+#     value = request.args.get('value')
+    
+#     if not column or column not in df.columns:
+#         return jsonify({'error': 'Invalid column name'}), 400
+    
+#     # search for matching rows
+#     results = df[df[column].astype(str).str.contains(value, case=False, na=False)]
+
+#     return jsonify({
+#         'matches': len(results),
+#         'data': results.to_dict(orient='records')
+#     })
+
+# # Route to filter data
+# @app.route('/filter', methods=['POST'])
+# def filter_data():
+#     """Filter data based on multiple conditions"""
+#     filters = request.get_json()
+
+#     filtered_df = df.copy()
+
+#     for column, value in filters.items():
+#         if column in df.columns:
+#             filtered_df = filtered_df[filtered_df[column] == value]
+    
+#     return jsonify({
+#         'matches': len(filtered_df),
+#         'data': filtered_df.to_dict(orient='records')
+#     })
+
+# # Route to get statistivs about a column
+# @app.route('/stat/<column>', methods= ['GET'])
+# def get_stats(column):
+#     """Get statistics for a specific column"""
+#     if column not in df.columns:
+#         return jsonify({'error': 'Column not found'}), 404
+    
+#     stats = {
+#         'column': column,
+#         'unique_values': int(df[column].nunique()),
+#         'null_count': int(df[column].isnull().sum())
+#     }
+
+#     # Add numeric statistics if applicable
+#     if pd.api.types.is_numeric_dtype(df[column]):
+#         stats['min'] = float(df[column].min())
+#         stats['max'] = float(df[column].max())
+#         stats['mean'] = float(df[column].median())
+
+#     return jsonify(stats)
+
+
+
+# if __name__ == '__main__':
+#     app.run(debug=True, host='127.0.0.1', port=5000)
